@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xcorp — Design System</title>
+  <meta name="description" content="Hệ thống design tokens chuẩn cho xcorp. Xem màu, tên, mã màu, và export JSON cho Figma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="ds-header" id="ds-header">
+    <div class="ds-header-left">
+      <a href="../xcorp-merged.html" class="ds-breadcrumb" id="nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>xcorp</span>
+      </a>
+      <span class="ds-sep">/</span>
+      <div class="ds-current-page">
+        <div class="ds-mode-indicator"></div>
+        <span class="ds-page-title">Design System</span>
+      </div>
+    </div>
+    <div class="ds-header-right">
+      <div class="ds-search-wrapper" id="search-wrapper">
+        <svg class="ds-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search-input" class="ds-search-input" placeholder="Tìm token… (⌘K)" autocomplete="off" />
+        <kbd class="ds-kbd" id="search-kbd">⌘K</kbd>
+      </div>
+      <button class="ds-btn-outline" id="btn-export-json" title="Download Figma Tokens JSON">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>figma-tokens.json</span>
+      </button>
+      <button class="ds-btn-outline" id="btn-import-json" title="Import JSON vào site">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Import JSON</span>
+      </button>
+      <input type="file" id="json-file-input" accept=".json" style="display:none" />
+      <button class="ds-theme-toggle" id="btn-theme" title="Chuyển Light Mode">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="theme-label">Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR NAV ===== -->
+  <aside class="ds-sidebar" id="ds-sidebar">
+    <nav class="ds-sidebar-nav">
+      <div class="ds-sidebar-section-title">Overview</div>
+      <a href="#section-overview" class="ds-sidebar-link active" data-section="overview">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Tổng quan
+      </a>
+
+      <div class="ds-sidebar-section-title">Tier 1 — Primitives</div>
+      <a href="#section-neutral" class="ds-sidebar-link" data-section="neutral">
+        <span class="ds-sidebar-dot" style="background:#6B7280"></span>
+        Neutral Scale
+      </a>
+      <a href="#section-brand" class="ds-sidebar-link" data-section="brand">
+        <span class="ds-sidebar-dot" style="background:#1E6FD9"></span>
+        Brand Scale
+      </a>
+      <a href="#section-status" class="ds-sidebar-link" data-section="status">
+        <span class="ds-sidebar-dot" style="background:#10B981"></span>
+        Status Scale
+      </a>
+      <a href="#section-extended" class="ds-sidebar-link" data-section="extended">
+        <span class="ds-sidebar-dot" style="background:#8B5CF6"></span>
+        Extended Palette
+      </a>
+
+      <div class="ds-sidebar-section-title">Tier 2 — Semantic</div>
+      <a href="#section-background" class="ds-sidebar-link" data-section="background">
+        <span class="ds-sidebar-dot" style="background:#F7F8FA"></span>
+        Background
+      </a>
+      <a href="#section-text" class="ds-sidebar-link" data-section="text">
+        <span class="ds-sidebar-dot" style="background:#111827"></span>
+        Text
+      </a>
+      <a href="#section-border" class="ds-sidebar-link" data-section="border">
+        <span class="ds-sidebar-dot" style="background:#E5E7EB"></span>
+        Border
+      </a>
+      <a href="#section-accent-sem" class="ds-sidebar-link" data-section="accent-sem">
+        <span class="ds-sidebar-dot" style="background:#1E6FD9"></span>
+        Accent
+      </a>
+      <a href="#section-feedback" class="ds-sidebar-link" data-section="feedback">
+        <span class="ds-sidebar-dot" style="background:#EF4444"></span>
+        Feedback
+      </a>
+
+      <div class="ds-sidebar-section-title">Tier 3 — Components</div>
+      <a href="#section-shadows" class="ds-sidebar-link" data-section="shadows">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+        Shadows
+      </a>
+      <a href="#section-typography" class="ds-sidebar-link" data-section="typography">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        Typography
+      </a>
+      <a href="#section-typescale" class="ds-sidebar-link" data-section="typescale">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/></svg>
+        Type Scale
+      </a>
+      <a href="#section-gradients" class="ds-sidebar-link" data-section="gradients">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+        Gradients
+      </a>
+      <a href="#section-badges" class="ds-sidebar-link" data-section="badges">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/></svg>
+        Badges
+      </a>
+      <a href="#section-buttons" class="ds-sidebar-link" data-section="buttons">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/></svg>
+        Buttons
+      </a>
+      <a href="#section-inputs" class="ds-sidebar-link" data-section="inputs">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01"/></svg>
+        Inputs
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="ds-main" id="ds-main">
+
+    <!-- Overview -->
+    <section id="section-overview" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background: linear-gradient(135deg, #1E6FD9, #6366F1)"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#818CF8">Design System</div>
+          <h1 class="ds-section-title">xcorp Design Tokens</h1>
+          <p class="ds-section-desc">Tổng hợp tất cả design tokens của xcorp. Click vào bất kỳ mã màu để copy. Dùng nút "figma-tokens.json" để export cho Figma Token Studio.</p>
+        </div>
+      </div>
+      <div class="ds-stats-grid">
+        <div class="ds-stat-card">
+          <div class="ds-stat-value" id="stat-total">0</div>
+          <div class="ds-stat-label">Total Tokens</div>
+        </div>
+        <div class="ds-stat-card">
+          <div class="ds-stat-value" id="stat-colors">0</div>
+          <div class="ds-stat-label">Color Tokens</div>
+        </div>
+        <div class="ds-stat-card">
+          <div class="ds-stat-value" id="stat-shadows">4</div>
+          <div class="ds-stat-label">Shadow Tokens</div>
+        </div>
+        <div class="ds-stat-card">
+          <div class="ds-stat-value" id="stat-typography">3</div>
+          <div class="ds-stat-label">Font Families</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tier 1: Neutral -->
+    <section id="section-neutral" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#6B7280"></div>
+        <div>
+          <div class="ds-tier-label">Tier 1 · Primitive</div>
+          <h2 class="ds-section-title">Neutral Scale</h2>
+          <p class="ds-section-desc">Dải màu trung tính — nền tảng cho mọi bề mặt, text, và border. Không dùng trực tiếp trong code UI, chỉ define semantic tokens.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-neutral"></div>
+    </section>
+
+    <!-- Tier 1: Brand -->
+    <section id="section-brand" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#1E6FD9"></div>
+        <div>
+          <div class="ds-tier-label">Tier 1 · Primitive</div>
+          <h2 class="ds-section-title">Brand Scale</h2>
+          <p class="ds-section-desc">Màu nhận diện thương hiệu xcorp — xanh dương chủ đạo và cam nhấn. Logo, CTA, và accent chính.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-brand"></div>
+    </section>
+
+    <!-- Tier 1: Status -->
+    <section id="section-status" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#10B981"></div>
+        <div>
+          <div class="ds-tier-label">Tier 1 · Primitive</div>
+          <h2 class="ds-section-title">Status Scale</h2>
+          <p class="ds-section-desc">Màu trạng thái — Success, Warning, Danger, Info. Dùng cho badges, alerts, và status indicators.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-status"></div>
+    </section>
+
+    <!-- Tier 1: Extended -->
+    <section id="section-extended" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#8B5CF6"></div>
+        <div>
+          <div class="ds-tier-label">Tier 1 · Primitive</div>
+          <h2 class="ds-section-title">Extended Palette</h2>
+          <p class="ds-section-desc">Bảng màu mở rộng — Purple, Violet, và các màu bổ trợ cho feature icons, code syntax, decorators.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-extended"></div>
+    </section>
+
+    <!-- Tier 2: Background -->
+    <section id="section-background" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#F7F8FA"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#10B981">Tier 2 · Semantic</div>
+          <h2 class="ds-section-title">Background</h2>
+          <p class="ds-section-desc">Tokens nền cho pages, cards, overlays, và trạng thái hover/active. Dùng trực tiếp trong code UI.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-background"></div>
+    </section>
+
+    <!-- Tier 2: Text -->
+    <section id="section-text" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#111827"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#10B981">Tier 2 · Semantic</div>
+          <h2 class="ds-section-title">Text</h2>
+          <p class="ds-section-desc">Tokens text cho headings, body, muted, placeholders. Đảm bảo contrast ratio AA trở lên.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-text"></div>
+    </section>
+
+    <!-- Tier 2: Border -->
+    <section id="section-border" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#E5E7EB"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#10B981">Tier 2 · Semantic</div>
+          <h2 class="ds-section-title">Border</h2>
+          <p class="ds-section-desc">Border tokens cho cards, inputs, dividers, và separators.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-border"></div>
+    </section>
+
+    <!-- Tier 2: Accent -->
+    <section id="section-accent-sem" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#1E6FD9"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#10B981">Tier 2 · Semantic</div>
+          <h2 class="ds-section-title">Accent</h2>
+          <p class="ds-section-desc">Accent tokens cho interactive elements — buttons, links, focus rings, selections.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-accent-sem"></div>
+    </section>
+
+    <!-- Tier 2: Feedback -->
+    <section id="section-feedback" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#EF4444"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#10B981">Tier 2 · Semantic</div>
+          <h2 class="ds-section-title">Feedback</h2>
+          <p class="ds-section-desc">Tokens phản hồi — success, warning, danger, info. Dùng cho validation, alerts, toast.</p>
+        </div>
+      </div>
+      <div class="ds-color-grid" id="grid-feedback"></div>
+    </section>
+
+    <!-- Tier 3: Shadows -->
+    <section id="section-shadows" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#334155"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Shadows</h2>
+          <p class="ds-section-desc">Box shadow tokens cho depth/elevation. Từ subtle (sm) đến dramatic (xl).</p>
+        </div>
+      </div>
+      <div class="ds-shadow-grid" id="grid-shadows"></div>
+    </section>
+
+    <!-- Tier 3: Typography -->
+    <section id="section-typography" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#334155"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Typography</h2>
+          <p class="ds-section-desc">Font families, sizes, weights được sử dụng trong xcorp.</p>
+        </div>
+      </div>
+      <div class="ds-typography-grid" id="grid-typography"></div>
+    </section>
+
+    <!-- Tier 3: Type Scale -->
+    <section id="section-typescale" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#334155"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Type Scale</h2>
+          <p class="ds-section-desc">Tất cả font-size, font-weight, line-height và use case cụ thể cho từng level typography trong xcorp.</p>
+        </div>
+      </div>
+      <div class="ds-typescale-grid" id="grid-typescale"></div>
+    </section>
+
+    <!-- Tier 3: Gradients -->
+    <section id="section-gradients" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background: linear-gradient(135deg, #1E6FD9, #6366F1)"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Gradients</h2>
+          <p class="ds-section-desc">Gradient tokens cho hero sections, brand marks, và highlights.</p>
+        </div>
+      </div>
+      <div class="ds-gradient-grid" id="grid-gradients"></div>
+    </section>
+
+    <!-- Tier 3: Badges -->
+    <section id="section-badges" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background: linear-gradient(135deg, #1E6FD9, #6366F1)"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Badges</h2>
+          <p class="ds-section-desc">Badge / pill components — các dạng nhãn trạng thái, phân loại, và tags được sử dụng xuyên suốt xcorp.</p>
+        </div>
+      </div>
+      <div class="ds-component-grid" id="grid-badges"></div>
+    </section>
+
+    <!-- Tier 3: Buttons -->
+    <section id="section-buttons" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#1E6FD9"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Buttons</h2>
+          <p class="ds-section-desc">Tất cả button variants trong xcorp — Primary, Secondary, Ghost, Nav CTA, với sizes và states.</p>
+        </div>
+      </div>
+      <div class="ds-component-grid" id="grid-buttons"></div>
+    </section>
+
+    <!-- Tier 3: Inputs -->
+    <section id="section-inputs" class="ds-section">
+      <div class="ds-section-header">
+        <div class="ds-section-dot" style="background:#E5E7EB"></div>
+        <div>
+          <div class="ds-tier-label" style="color:#FB923C">Tier 3 · Component</div>
+          <h2 class="ds-section-title">Inputs</h2>
+          <p class="ds-section-desc">Form input components — text input, select, textarea, domain input, với các trạng thái default, hover, focus, error.</p>
+        </div>
+      </div>
+      <div class="ds-component-grid" id="grid-inputs"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="ds-toast" id="ds-toast">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Copied!</span>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="ds-modal-overlay" id="import-modal" style="display:none">
+    <div class="ds-modal">
+      <div class="ds-modal-header">
+        <h3>Import Figma Tokens JSON</h3>
+        <button class="ds-modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="ds-modal-body">
+        <p>Paste JSON hoặc chọn file .json để import design tokens. Tokens sẽ được merge vào hệ thống hiện tại.</p>
+        <textarea class="ds-modal-textarea" id="json-textarea" placeholder='Paste JSON ở đây... (format Figma Token Studio)'></textarea>
+        <div class="ds-modal-actions">
+          <button class="ds-btn-outline" id="modal-pick-file">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Chọn file .json
+          </button>
+          <button class="ds-btn-primary" id="modal-apply">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Apply Tokens
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tokens.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
